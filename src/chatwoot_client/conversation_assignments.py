@@ -33,7 +33,7 @@ class ConversationAssignmentsResource:
             self._client._validar_id(team_id, "team_id")
             dados = {"team_id": team_id}
         caminho = f"api/v1/accounts/{account_id}/conversations/{conversation_id}/assignments"
-        resposta = self._client._solicitar_json("POST", caminho, dados=dados)
+        resposta = self._client._request("POST", caminho, dados=dados)
         return self._client._exigir_objeto(
             resposta, operacao="atribuir conversa", caminho=caminho
         )

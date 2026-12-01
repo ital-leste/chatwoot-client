@@ -29,7 +29,7 @@ class CustomAttributesResource:
         if parametros:
             consulta.update(parametros)
         validar_opcao(consulta["attribute_model"], ("0", "1"), "attribute_model")
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def create(self, account_id: int, attribute: CustomAttributeInput) -> Any:
         """POST com contrato de entrada CustomAttributeInput; saída JSON nativa."""
@@ -38,7 +38,7 @@ class CustomAttributesResource:
             raise TypeError("attribute deve ser CustomAttributeInput.")
         dados = attribute.to_payload(required=["attribute_key"])
         consulta = None
-        return self._client._solicitar_json("POST", f"api/v1/accounts/{account_id}/custom_attribute_definitions", dados=dados, parametros=consulta)
+        return self._client._request("POST", f"api/v1/accounts/{account_id}/custom_attribute_definitions", dados=dados, parametros=consulta)
 
     def get(self, account_id: int, attribute_id: int, *, parametros: Mapping[str, Any] | None = None) -> Any:
         """GET /api/v1/accounts/{account_id}/custom_attribute_definitions/{id}; retorna JSON ou None."""
@@ -46,7 +46,7 @@ class CustomAttributesResource:
         self._client._validar_id(attribute_id, "attribute_id")
         caminho = f"api/v1/accounts/{account_id}/custom_attribute_definitions/{attribute_id}"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def update(self, account_id: int, attribute_id: int, attribute: CustomAttributeInput) -> Any:
         """PATCH com contrato de entrada CustomAttributeInput; saída JSON nativa."""
@@ -56,7 +56,7 @@ class CustomAttributesResource:
             raise TypeError("attribute deve ser CustomAttributeInput.")
         dados = attribute.to_payload()
         consulta = None
-        return self._client._solicitar_json("PATCH", f"api/v1/accounts/{account_id}/custom_attribute_definitions/{attribute_id}", dados=dados, parametros=consulta)
+        return self._client._request("PATCH", f"api/v1/accounts/{account_id}/custom_attribute_definitions/{attribute_id}", dados=dados, parametros=consulta)
 
     def delete(self, account_id: int, attribute_id: int, *, parametros: Mapping[str, Any] | None = None) -> Any:
         """DELETE /api/v1/accounts/{account_id}/custom_attribute_definitions/{id}; retorna JSON ou None."""
@@ -64,4 +64,4 @@ class CustomAttributesResource:
         self._client._validar_id(attribute_id, "attribute_id")
         caminho = f"api/v1/accounts/{account_id}/custom_attribute_definitions/{attribute_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)

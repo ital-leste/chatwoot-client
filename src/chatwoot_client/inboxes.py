@@ -25,7 +25,7 @@ class InboxesResource:
         self._client._validar_id(account_id, "account_id")
         self._client._validar_id(inbox_id, "inbox_id")
         path = f"api/v1/accounts/{account_id}/inboxes/{inbox_id}"
-        response = self._client._solicitar_json("GET", path)
+        response = self._client._request("GET", path)
         return self._client._exigir_objeto(
             response, operacao="consultar a inbox", caminho=path
         )
@@ -35,7 +35,7 @@ class InboxesResource:
         self._client._validar_id(account_id, "account_id")
         caminho = f"api/v1/accounts/{account_id}/branded_email_layout"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def update_branded_email_layout(
         self, account_id: int, *, branded_email_layout: str | None,
@@ -54,7 +54,7 @@ class InboxesResource:
         self._client._validar_id(account_id, "account_id")
         caminho = f"api/v1/accounts/{account_id}/inboxes"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def create(self, account_id: int, inbox: InboxSettingsInput) -> Any:
         """POST com contrato de entrada InboxSettingsInput; saída JSON nativa."""
@@ -63,7 +63,7 @@ class InboxesResource:
             raise TypeError("inbox deve ser InboxSettingsInput.")
         dados = inbox.to_payload(required=["name","channel"])
         consulta = None
-        return self._client._solicitar_json("POST", f"api/v1/accounts/{account_id}/inboxes", dados=dados, parametros=consulta)
+        return self._client._request("POST", f"api/v1/accounts/{account_id}/inboxes", dados=dados, parametros=consulta)
 
     def update(self, account_id: int, inbox_id: int, inbox: InboxSettingsInput) -> Any:
         """PATCH com contrato de entrada InboxSettingsInput; saída JSON nativa."""
@@ -73,7 +73,7 @@ class InboxesResource:
             raise TypeError("inbox deve ser InboxSettingsInput.")
         dados = inbox.to_payload()
         consulta = None
-        return self._client._solicitar_json("PATCH", f"api/v1/accounts/{account_id}/inboxes/{inbox_id}", dados=dados, parametros=consulta)
+        return self._client._request("PATCH", f"api/v1/accounts/{account_id}/inboxes/{inbox_id}", dados=dados, parametros=consulta)
 
     def list_message_templates(self, account_id: int, inbox_id: int, *, name: str | None = None, parametros: Mapping[str, Any] | None = None) -> Any:
         """GET /api/v1/accounts/{account_id}/inboxes/{id}/message_templates; retorna JSON ou None."""
@@ -88,7 +88,7 @@ class InboxesResource:
             consulta.update(parametros)
         if "name" in consulta and (not isinstance(consulta["name"], str) or not consulta["name"].strip()):
             raise ValueError("name deve ser texto não vazio.")
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def get_agent_bot(self, account_id: int, inbox_id: int, *, parametros: Mapping[str, Any] | None = None) -> Any:
         """GET /api/v1/accounts/{account_id}/inboxes/{id}/agent_bot; retorna JSON ou None."""
@@ -96,7 +96,7 @@ class InboxesResource:
         self._client._validar_id(inbox_id, "inbox_id")
         caminho = f"api/v1/accounts/{account_id}/inboxes/{inbox_id}/agent_bot"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
 
     def set_agent_bot(
@@ -116,7 +116,7 @@ class InboxesResource:
         self._client._validar_id(inbox_id, "inbox_id")
         caminho = f"api/v1/accounts/{account_id}/inbox_members/{inbox_id}"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
 
     def add_member(
@@ -127,7 +127,7 @@ class InboxesResource:
         self._client._validar_id(inbox_id, "inbox_id")
         ids = validar_ids_usuarios(user_ids)
         caminho = f"api/v1/accounts/{account_id}/inbox_members"
-        return self._client._solicitar_json(
+        return self._client._request(
             "POST", caminho, dados={"inbox_id": inbox_id, "user_ids": ids},
         )
 
@@ -140,7 +140,7 @@ class InboxesResource:
         self._client._validar_id(inbox_id, "inbox_id")
         ids = validar_ids_usuarios(user_ids)
         caminho = f"api/v1/accounts/{account_id}/inbox_members"
-        return self._client._solicitar_json(
+        return self._client._request(
             "PATCH", caminho, dados={"inbox_id": inbox_id, "user_ids": ids},
         )
 
@@ -153,7 +153,7 @@ class InboxesResource:
         self._client._validar_id(inbox_id, "inbox_id")
         ids = validar_ids_usuarios(user_ids)
         caminho = f"api/v1/accounts/{account_id}/inbox_members"
-        return self._client._solicitar_json(
+        return self._client._request(
             "DELETE", caminho, dados={"inbox_id": inbox_id, "user_ids": ids},
         )
 

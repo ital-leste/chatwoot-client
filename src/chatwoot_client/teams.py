@@ -21,7 +21,7 @@ class TeamsResource:
         self._client._validar_id(account_id, "account_id")
         caminho = f"api/v1/accounts/{account_id}/teams"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     @staticmethod
     def _dados_equipe(*, name: str | None, description: str | None,
@@ -59,7 +59,7 @@ class TeamsResource:
         self._client._validar_id(team_id, "team_id")
         caminho = f"api/v1/accounts/{account_id}/teams/{team_id}"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def update(self, account_id: int, team_id: int, *,
                name: str | None = None, description: str | None = None,
@@ -79,7 +79,7 @@ class TeamsResource:
         self._client._validar_id(team_id, "team_id")
         caminho = f"api/v1/accounts/{account_id}/teams/{team_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)
 
     def list_members(self, account_id: int, team_id: int, *, parametros: Mapping[str, Any] | None = None) -> Any:
         """GET /api/v1/accounts/{account_id}/teams/{team_id}/team_members; retorna JSON ou None."""
@@ -87,7 +87,7 @@ class TeamsResource:
         self._client._validar_id(team_id, "team_id")
         caminho = f"api/v1/accounts/{account_id}/teams/{team_id}/team_members"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
 
     def add_members(
@@ -98,7 +98,7 @@ class TeamsResource:
         self._client._validar_id(team_id, "team_id")
         ids = validar_ids_usuarios(user_ids)
         caminho = f"api/v1/accounts/{account_id}/teams/{team_id}/team_members"
-        return self._client._solicitar_json("POST", caminho, dados={"user_ids": ids})
+        return self._client._request("POST", caminho, dados={"user_ids": ids})
 
 
     def update_members(
@@ -109,7 +109,7 @@ class TeamsResource:
         self._client._validar_id(team_id, "team_id")
         ids = validar_ids_usuarios(user_ids)
         caminho = f"api/v1/accounts/{account_id}/teams/{team_id}/team_members"
-        return self._client._solicitar_json("PATCH", caminho, dados={"user_ids": ids})
+        return self._client._request("PATCH", caminho, dados={"user_ids": ids})
 
 
     def remove_members(
@@ -120,5 +120,5 @@ class TeamsResource:
         self._client._validar_id(team_id, "team_id")
         ids = validar_ids_usuarios(user_ids)
         caminho = f"api/v1/accounts/{account_id}/teams/{team_id}/team_members"
-        return self._client._solicitar_json("DELETE", caminho, dados={"user_ids": ids})
+        return self._client._request("DELETE", caminho, dados={"user_ids": ids})
 

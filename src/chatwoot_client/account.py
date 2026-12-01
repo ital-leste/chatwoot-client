@@ -22,7 +22,7 @@ class AccountResource:
         """GET /api/v1/accounts/{account_id}: detalhes da conta."""
         self._client._validar_id(account_id, "account_id")
         path = f"api/v1/accounts/{account_id}"
-        response = self._client._solicitar_json("GET", path)
+        response = self._client._request("GET", path)
         return self._client._exigir_objeto(
             response, operacao="consultar a conta", caminho=path
         )
@@ -34,14 +34,14 @@ class AccountResource:
             raise TypeError("settings deve ser AccountSettingsInput.")
         dados = settings.to_payload()
         consulta = None
-        return self._client._solicitar_json("PATCH", f"api/v1/accounts/{account_id}", dados=dados, parametros=consulta)
+        return self._client._request("PATCH", f"api/v1/accounts/{account_id}", dados=dados, parametros=consulta)
 
     def update_form(self, account_id: int, data: Mapping[str, Any]) -> Any:
         """PATCH /api/v1/accounts/{account_id}, codificado em form-urlencoded."""
         self._client._validar_id(account_id, "account_id")
         if not isinstance(data, Mapping):
             raise ValueError("data deve ser objeto de formulário.")
-        return self._client._solicitar_json(
+        return self._client._request(
             "PATCH", f"api/v1/accounts/{account_id}", formulario=data
         )
 

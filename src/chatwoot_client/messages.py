@@ -52,7 +52,7 @@ class MessagesResource:
             for name, value in (("before", before), ("after", after))
             if value is not None
         }
-        response = self._client._solicitar_json("GET", path, parametros=parameters)
+        response = self._client._request("GET", path, parametros=parameters)
         dados = self._client._exigir_objeto(
             response,
             operacao="listar mensagens",
@@ -160,4 +160,4 @@ class MessagesResource:
         self._client._validar_id(message_id, "message_id")
         caminho = f"api/v1/accounts/{account_id}/conversations/{conversation_id}/messages/{message_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)

@@ -26,7 +26,7 @@ class ContactsResource:
         self._client._validar_id(account_id, "account_id")
         self._client._validar_id(contact_id, "contact_id")
         path = f"api/v1/accounts/{account_id}/contacts/{contact_id}"
-        response = self._client._solicitar_json("GET", path)
+        response = self._client._request("GET", path)
         return self._client._exigir_objeto(
             response, operacao="consultar o contato", caminho=path
         )
@@ -46,7 +46,7 @@ class ContactsResource:
             validar_opcao(consulta["sort"], ("name", "email", "phone_number", "last_activity_at", "-name", "-email", "-phone_number", "-last_activity_at"), "sort")
         if "page" in consulta:
             self._client._validar_id(consulta["page"], "page")
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def create(
         self,
@@ -107,7 +107,7 @@ class ContactsResource:
         self._client._validar_id(contact_id, "contact_id")
         caminho = f"api/v1/accounts/{account_id}/contacts/{contact_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)
 
     def list_conversations(self, account_id: int, contact_id: int, *, parametros: Mapping[str, Any] | None = None) -> Any:
         """GET /api/v1/accounts/{account_id}/contacts/{id}/conversations; retorna JSON ou None."""
@@ -115,7 +115,7 @@ class ContactsResource:
         self._client._validar_id(contact_id, "contact_id")
         caminho = f"api/v1/accounts/{account_id}/contacts/{contact_id}/conversations"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def search(self, account_id: int, *, q: str | None = None, sort: Literal["name", "email", "phone_number", "last_activity_at", "-name", "-email", "-phone_number", "-last_activity_at"] | None = None, page: int | None = None, parametros: Mapping[str, Any] | None = None) -> Any:
         """GET /api/v1/accounts/{account_id}/contacts/search; retorna JSON ou None."""
@@ -133,7 +133,7 @@ class ContactsResource:
             validar_opcao(consulta["sort"], ("name", "email", "phone_number", "last_activity_at", "-name", "-email", "-phone_number", "-last_activity_at"), "sort")
         if "page" in consulta:
             self._client._validar_id(consulta["page"], "page")
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def filter(
         self, account_id: int, filters: Sequence[FilterCondition], *, page: int | None = None,
@@ -175,7 +175,7 @@ class ContactsResource:
         self._client._validar_id(contact_id, "contact_id")
         caminho = f"api/v1/accounts/{account_id}/contacts/{contact_id}/contactable_inboxes"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
 
     def merge(

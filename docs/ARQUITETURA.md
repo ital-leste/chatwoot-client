@@ -10,7 +10,7 @@ Tipos primitivos como IDs, parâmetros de busca, booleanos e paginação não ju
 
 ## Componentes
 
-- `client.py`: composição dos recursos; transporte HTTP compartilhado em `_request`; cabeçalhos; exceções; os métodos privados `_get/_post/_put/_patch/_delete`; `_solicitar_json` como adaptador interno dos recursos não refatorados.
+- `client.py`: composição dos recursos; transporte HTTP compartilhado em `_request`; cabeçalhos; exceções; os métodos privados `_get/_post/_put/_patch/_delete`; `_request` como adaptador interno dos recursos não refatorados.
 - `transport.py`: execução HTTP, serialização JSON, multipart e formulário.
 - `models/`: contratos imutáveis de **entrada** quando agregam estrutura ou regras (`TextMessage`, `MediaMessage`, `Attachment`, `LabelDefinition`, `Contact`, `ConversationCreate` e `FilterCondition`); Canned Responses usam parâmetros simples.
 - `enums/`: tipos de mensagens, MIME, conteúdo, estados de conversa e prioridades (`ConversationPriority`).

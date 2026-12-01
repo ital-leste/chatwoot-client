@@ -1,5 +1,9 @@
 # Changelog
 
+## Homolog — simplificação estrutural
+
+- Eliminado o adaptador interno retrocompatível `_solicitar_json`; recursos utilizam `_request` diretamente, sem alteração da API pública.
+
 ## Homolog — contratos de transporte e mensagens (19/11/2026)
 
 - Distingue falhas de transporte, respostas HTTP de erro e respostas de formato inválido. Expõe `retry_after` e `request_id` seguros quando disponíveis.

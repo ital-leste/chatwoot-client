@@ -28,7 +28,7 @@ class AutomationRulesResource:
             consulta.update(parametros)
         if "page" in consulta:
             self._client._validar_id(consulta["page"], "page")
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def create(self, account_id: int, rule: AutomationRuleInput) -> Any:
         """POST com contrato de entrada AutomationRuleInput; saída JSON nativa."""
@@ -37,7 +37,7 @@ class AutomationRulesResource:
             raise TypeError("rule deve ser AutomationRuleInput.")
         dados = rule.to_payload(required=["name","event_name"])
         consulta = None
-        return self._client._solicitar_json("POST", f"api/v1/accounts/{account_id}/automation_rules", dados=dados, parametros=consulta)
+        return self._client._request("POST", f"api/v1/accounts/{account_id}/automation_rules", dados=dados, parametros=consulta)
 
     def get(self, account_id: int, rule_id: int, *, parametros: Mapping[str, Any] | None = None) -> Any:
         """GET /api/v1/accounts/{account_id}/automation_rules/{id}; retorna JSON ou None."""
@@ -45,7 +45,7 @@ class AutomationRulesResource:
         self._client._validar_id(rule_id, "rule_id")
         caminho = f"api/v1/accounts/{account_id}/automation_rules/{rule_id}"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def update(self, account_id: int, rule_id: int, rule: AutomationRuleInput) -> Any:
         """PATCH com contrato de entrada AutomationRuleInput; saída JSON nativa."""
@@ -55,7 +55,7 @@ class AutomationRulesResource:
             raise TypeError("rule deve ser AutomationRuleInput.")
         dados = rule.to_payload()
         consulta = None
-        return self._client._solicitar_json("PATCH", f"api/v1/accounts/{account_id}/automation_rules/{rule_id}", dados=dados, parametros=consulta)
+        return self._client._request("PATCH", f"api/v1/accounts/{account_id}/automation_rules/{rule_id}", dados=dados, parametros=consulta)
 
     def delete(self, account_id: int, rule_id: int, *, parametros: Mapping[str, Any] | None = None) -> Any:
         """DELETE /api/v1/accounts/{account_id}/automation_rules/{id}; retorna JSON ou None."""
@@ -63,4 +63,4 @@ class AutomationRulesResource:
         self._client._validar_id(rule_id, "rule_id")
         caminho = f"api/v1/accounts/{account_id}/automation_rules/{rule_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)

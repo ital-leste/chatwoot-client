@@ -19,7 +19,7 @@ class ConversationLabelsResource:
         self._client._validar_id(account_id, "account_id")
         self._client._validar_id(conversation_id, "conversation_id")
         caminho = f"api/v1/accounts/{account_id}/conversations/{conversation_id}/labels"
-        resposta = self._client._solicitar_json("GET", caminho)
+        resposta = self._client._request("GET", caminho)
         return self._client._exigir_objeto(
             resposta, operacao="listar etiquetas da conversa", caminho=caminho
         )
@@ -35,7 +35,7 @@ class ConversationLabelsResource:
         ):
             raise ValueError("labels deve ser lista de strings não vazias.")
         caminho = f"api/v1/accounts/{account_id}/conversations/{conversation_id}/labels"
-        resposta = self._client._solicitar_json("POST", caminho, dados={"labels": labels})
+        resposta = self._client._request("POST", caminho, dados={"labels": labels})
         return self._client._exigir_objeto(
             resposta, operacao="substituir etiquetas da conversa", caminho=caminho
         )

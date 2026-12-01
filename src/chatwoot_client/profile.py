@@ -21,7 +21,7 @@ class ProfileResource:
     def get(self) -> dict[str, Any]:
         """Retorna o JSON do perfil associado ao token, sem alterar dados."""
         path = "api/v1/profile"
-        response = self._client._solicitar_json("GET", path)
+        response = self._client._request("GET", path)
         return self._client._exigir_objeto(
             response,
             operacao="consultar o perfil",
@@ -57,7 +57,7 @@ class ProfileResource:
             raise ValueError("fields deve ser um mapeamento texto para texto.")
         formulario = {f"profile[{chave}]": valor for chave, valor in (fields or {}).items()}
         caminho = "api/v1/profile"
-        return self._client._solicitar_json(
+        return self._client._request(
             "PUT", caminho, formulario=formulario,
             arquivos=[("profile[avatar]", avatar)],
         )

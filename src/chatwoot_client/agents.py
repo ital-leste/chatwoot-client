@@ -20,7 +20,7 @@ class AgentsResource:
         """GET /api/v1/accounts/{account_id}/agents: atendentes da conta."""
         self._client._validar_id(account_id, "account_id")
         path = f"api/v1/accounts/{account_id}/agents"
-        response = self._client._solicitar_json("GET", path)
+        response = self._client._request("GET", path)
         return self._client._exigir_lista(
             response, operacao="listar os atendentes", caminho=path
         )
@@ -80,4 +80,4 @@ class AgentsResource:
         self._client._validar_id(agent_id, "agent_id")
         caminho = f"api/v1/accounts/{account_id}/agents/{agent_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)

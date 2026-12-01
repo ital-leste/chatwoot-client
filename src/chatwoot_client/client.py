@@ -250,22 +250,6 @@ class CWClient:
     def _delete(self, caminho: str, **kwargs: Any) -> Any:
         return self._request("DELETE", caminho, **kwargs)
 
-    def _solicitar_json(
-        self,
-        metodo: str,
-        caminho: str,
-        *,
-        dados: Mapping[str, Any] | None = None,
-        parametros: Mapping[str, Any] | None = None,
-        arquivos: Sequence[tuple[str, tuple[str, bytes | BinaryIO, str]]] | None = None,
-        formulario: Mapping[str, Any] | None = None,
-    ) -> Any:
-        """Adaptador retrocompatível para os recursos existentes."""
-        return self._request(
-            metodo, caminho, dados=dados, parametros=parametros,
-            arquivos=arquivos, formulario=formulario,
-        )
-
     @staticmethod
     def _exigir_objeto(
         resposta: Any,

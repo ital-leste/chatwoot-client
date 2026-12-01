@@ -45,7 +45,7 @@ class WebhooksResource:
         self._client._validar_id(account_id, "account_id")
         caminho = f"api/v1/accounts/{account_id}/webhooks"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
 
     def create(
@@ -75,4 +75,4 @@ class WebhooksResource:
         self._client._validar_id(webhook_id, "webhook_id")
         caminho = f"api/v1/accounts/{account_id}/webhooks/{webhook_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)

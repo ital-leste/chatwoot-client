@@ -20,7 +20,7 @@ class ContactLabelsResource:
         self._client._validar_id(contact_id, "contact_id")
         caminho = f"api/v1/accounts/{account_id}/contacts/{contact_id}/labels"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
 
     def replace(self, account_id: int, contact_id: int, labels: Sequence[str]) -> Any:

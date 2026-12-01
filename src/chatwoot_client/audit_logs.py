@@ -41,4 +41,4 @@ class AuditLogsResource:
         for nome in ("since", "until"):
             if nome in consulta and (type(consulta[nome]) is not int or consulta[nome] < 0):
                 raise ValueError(f"{nome} deve ser Unix timestamp não negativo.")
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)

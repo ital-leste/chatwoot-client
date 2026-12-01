@@ -22,7 +22,7 @@ class LabelsResource:
     def list(self, account_id: int) -> dict[str, Any]:
         self._client._validar_id(account_id, "account_id")
         caminho = f"api/v1/accounts/{account_id}/labels"
-        resposta = self._client._solicitar_json("GET", caminho)
+        resposta = self._client._request("GET", caminho)
         return self._client._exigir_objeto(
             resposta, operacao="listar etiquetas da conta", caminho=caminho
         )
@@ -44,7 +44,7 @@ class LabelsResource:
         self._client._validar_id(label_id, "label_id")
         caminho = f"api/v1/accounts/{account_id}/labels/{label_id}"
         consulta = parametros
-        return self._client._solicitar_json("GET", caminho, parametros=consulta)
+        return self._client._request("GET", caminho, parametros=consulta)
 
     def update(self, account_id: int, label_id: int, *,
                title: str | None = None, description: str | None = None,
@@ -75,4 +75,4 @@ class LabelsResource:
         self._client._validar_id(label_id, "label_id")
         caminho = f"api/v1/accounts/{account_id}/labels/{label_id}"
         consulta = parametros
-        return self._client._solicitar_json("DELETE", caminho, parametros=consulta)
+        return self._client._request("DELETE", caminho, parametros=consulta)
