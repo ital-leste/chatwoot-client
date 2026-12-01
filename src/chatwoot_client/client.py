@@ -81,7 +81,6 @@ class CWClient:
 
     def __init__(
         self, base_url: str, api_token: str, timeout: float | httpx.Timeout = 30.0,
-        *, auth_mode: str = "bearer",
     ) -> None:
         if not isinstance(base_url, str) or not base_url.strip():
             raise ErroConfiguracaoChatwoot("base_url deve ser URL http(s) não vazia.")
@@ -117,17 +116,11 @@ class CWClient:
             raise ErroConfiguracaoChatwoot(
                 "timeout deve ser um número positivo ou httpx.Timeout."
             )
-        if auth_mode not in {"bearer", "api_access_token"}:
-            raise ErroConfiguracaoChatwoot("auth_mode inválido.")
         self._base_path = partes_url.path.strip("/")
         base_url_raiz = f"{partes_url.scheme}://{partes_url.netloc}/"
         self._http = httpx.Client(
             base_url=base_url_raiz,
-            headers=(
-                {"Authorization": f"Bearer {api_token.strip()}"}
-                if auth_mode == "bearer"
-                else {"api_access_token": api_token.strip()}
-            ),
+            headers={"Authorization": f"Bearer {api_token.strip()}"},
             timeout=timeout,
         )
 

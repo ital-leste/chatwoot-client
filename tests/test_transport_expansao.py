@@ -1,14 +1,13 @@
 """Testes de autenticação e transporte sem chamadas externas."""
 import httpx
 import pytest
-from chatwoot_client import CWClient, ErroAPIChatwoot, ErroConfiguracaoChatwoot, MediaMessage, Attachment, MimeType
+from chatwoot_client import CWClient, ErroAPIChatwoot, MediaMessage, Attachment, MimeType
 
 
-def cliente(handler, modo="bearer"):
+def cliente(handler):
     cw = CWClient(
         "https://chatwoot.exemplo/prefixo",
         "token",
-        auth_mode=modo,
     )
     cabecalhos = dict(cw._http.headers)
     cw._http.close()
@@ -25,15 +24,15 @@ def test_sem_conteudo_204():
         assert cw._request("DELETE", "api/v1/accounts/1/teams/2") is None
 
 
-def test_autenticacao_legada():
+def test_autenticacao_bearer():
     requests = []
     def handler(req):
         requests.append(req)
         return httpx.Response(200, json={})
-    with cliente(handler, modo="api_access_token") as cw:
+    with cliente(handler) as cw:
         cw.profile.get()
-    assert requests[0].headers["api_access_token"] == "token"
-    assert "Authorization" not in requests[0].headers
+    assert requests[0].headers["Authorization"] == "Bearer token"
+    assert "api_access_token" not in requests[0].headers
 
 
 def test_prefixo_reverso_e_multipart():
@@ -60,10 +59,9 @@ def test_prefixo_reverso_e_multipart():
     assert b'name="private"' in req.content and b"true" in req.content
 
 
-@pytest.mark.parametrize("mode", ["invalid", "", "Bearer"])
-def test_modo_invalido(mode):
-    with pytest.raises(ErroConfiguracaoChatwoot):
-        CWClient("https://chatwoot.exemplo", "token", auth_mode=mode)
+def test_interface_nao_aceita_modo_legado():
+    with pytest.raises(TypeError):
+        CWClient("https://chatwoot.exemplo", "token", auth_mode="api_access_token")
 
 
 def test_timeout_nao_repete_envio():

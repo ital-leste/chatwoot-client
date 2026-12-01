@@ -36,7 +36,7 @@ with CWClient("https://chatwoot.exemplo", "SEU_TOKEN") as cw:
     print(conversas["data"]["payload"])
 ```
 
-`CWClient` recebe a URL da instalação e o token diretamente. A biblioteca não lê arquivos `.env` ou variáveis de ambiente automaticamente. O gerenciador `with` fecha a sessão HTTP. A autenticação padrão usa `Authorization: Bearer TOKEN`; instalações com cabeçalho legado podem usar `auth_mode="api_access_token"`. Veja [Autenticação](docs/AUTENTICACAO.md).
+`CWClient` recebe a URL da instalação e o token diretamente. A biblioteca não lê arquivos `.env` ou variáveis de ambiente automaticamente. O gerenciador `with` fecha a sessão HTTP. A autenticação utiliza exclusivamente `Authorization: Bearer TOKEN`. Veja [Autenticação](docs/AUTENTICACAO.md).
 
 ## Como fornecer os dados
 

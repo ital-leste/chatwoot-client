@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — homolog
+
+- Autenticação exclusivamente Bearer, sem opção legada.
+- CI constrói e testa o wheel instalado, sem instalação editável.
+
 ## Homolog — simplificação estrutural
 
 - Eliminado o adaptador interno retrocompatível `_solicitar_json`; recursos utilizam `_request` diretamente, sem alteração da API pública.

@@ -3,7 +3,7 @@
 Documentação-fonte: https://github.com/chatwoot/chatwoot/blob/v4.19.0/swagger/tag_groups/application_swagger.json
 
 - URL: raiz da instalação, podendo incluir prefixo de proxy. Não aceita credenciais, query ou fragmentos.
-- Autenticação: Authorization: Bearer TOKEN por padrão, ou auth_mode="api_access_token" para cabeçalho legado. A URL-base aceita HTTP(S), prefixo e portas válidas; rejeita host ausente, porta inválida, credenciais, query e fragmento.
+- Autenticação: Authorization: Bearer TOKEN. A URL-base aceita HTTP(S), prefixo e portas válidas; rejeita host ausente, porta inválida, credenciais, query e fragmento.
 - Sessão: httpx.Client síncrono e context manager, com timeout numérico positivo (padrão 30 s) ou `httpx.Timeout` granular nativo. Não há configuração de retry implícito.
 - Requisições: JSON quando há data, multipart/form-data no envio de anexos. Qualquer `dados` enviado como objeto JSON é verificado quanto a chaves de texto **em todos os níveis** e serialização JSON válida **antes do HTTP**, inclusive em recursos que seguem payloads da API sem contrato próprio.
 - Respostas: o transporte devolve `None` para HTTP 204 ou sucesso sem corpo. Os recursos que exigem corpo validam a estrutura antes de devolver o JSON nativo. `messages.list()` exige um `payload` em lista com IDs inteiros positivos. `messages.send_text()` e `messages.send_media()` exigem um objeto com o ID inteiro positivo da mensagem criada.
