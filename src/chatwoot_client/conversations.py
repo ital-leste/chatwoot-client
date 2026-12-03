@@ -101,8 +101,13 @@ class ConversationsResource:
         team_id: int | None = None,
         labels: list[str] | None = None,
         page: int | None = None,
+        updated_within: int | None = None,
     ) -> dict[str, Any]:
-        """GET lista, preservando o envelope {"data": {"meta":..., "payload":...}}."""
+        """GET lista, preservando o envelope data/meta/payload.
+
+        Chatwoot 4.19: updated_within (segundos) consulta conversas atualizadas
+        na janela e substitui a paginação por page; os modos são exclusivos.
+        """
         self._client._validar_id(account_id, "account_id")
         consulta = self._consulta_conversas(
             status=status, q=q, inbox_id=inbox_id, team_id=team_id, labels=labels
@@ -114,6 +119,12 @@ class ConversationsResource:
         if page is not None:
             self._client._validar_id(page, "page")
             consulta["page"] = page
+        if updated_within is not None:
+            if type(updated_within) is not int or updated_within <= 0:
+                raise ValueError("updated_within deve ser inteiro positivo em segundos.")
+            if page is not None:
+                raise ValueError("updated_within e page são modos mutuamente exclusivos.")
+            consulta["updated_within"] = updated_within
         caminho = f"api/v1/accounts/{account_id}/conversations"
         resposta = self._client._get(caminho, parametros=consulta)
         return self._client._exigir_objeto(

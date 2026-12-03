@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado
+
+- `conversations.list(updated_within=segundos)`: consulta incremental da Application API do Chatwoot 4.19, sem combinar com paginação por `page`.
+
 ## 0.2.0 — homolog
 
 - Autenticação exclusivamente Bearer, sem opção legada.

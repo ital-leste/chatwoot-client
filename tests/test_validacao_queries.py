@@ -19,6 +19,8 @@ def cliente_mock(chamadas):
 
 
 @pytest.mark.parametrize("chamada,caminho,campos", [
+    (lambda c: c.conversations.list(1, status="all", inbox_id=2, updated_within=120),
+     "/api/v1/accounts/1/conversations", {"status": "all", "inbox_id": "2", "updated_within": "120"}),
     (lambda c: c.contacts.list(1, sort="-email", page=3),
      "/api/v1/accounts/1/contacts", {"sort": "-email", "page": "3"}),
     (lambda c: c.contacts.search(1, q="Maria", sort="last_activity_at"),
@@ -44,6 +46,9 @@ def test_queries_certas(chamada, caminho, campos):
 
 
 @pytest.mark.parametrize("chamada", [
+    lambda c: c.conversations.list(1, updated_within=0),
+    lambda c: c.conversations.list(1, updated_within=True),
+    lambda c: c.conversations.list(1, page=1, updated_within=60),
     lambda c: c.contacts.list(1, sort="random"),
     lambda c: c.contacts.list(1, page=False),
     lambda c: c.contacts.search(1, sort="invalido"),
